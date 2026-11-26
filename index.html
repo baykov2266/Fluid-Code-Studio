@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluid Code Studio — Артём, веб-разработчик и дизайнер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f0ea;
+  --bg-dark:#0c0a09;
+  --fg:#0c0a09;
+  --fg-dark:#0c0a09;
+  --fg-light:#f5f0ea;
+  --muted:#78716c;
+  --muted-dark:#a8a29e;
+  --accent:#e03c24;
+  --accent-light:#ff5740;
+  --border:#d6d3d1;
+  --border-dark:#292524;
+  --card:#1c1917;
+  --serif:'Instrument Serif',serif;
+  --sans:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:var(--sans);
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent);color:#fff}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* ====== PRELOADER ====== */
+.preloader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg-dark);color:var(--fg-light);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2rem;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+.preloader.hidden{opacity:0;visibility:hidden}
+.preloader-counter{
+  font-family:var(--mono);font-size:clamp(3rem,12vw,8rem);
+  font-weight:500;letter-spacing:-.02em;
+}
+.preloader-text{
+  font-family:var(--mono);font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.2em;
+  color:var(--muted-dark);
+}
+.preloader-bar{
+  position:absolute;bottom:0;left:0;
+  height:2px;width:0%;
+  background:var(--accent);
+  transition:width .2s ease;
+}
+
+/* ====== NAVIGATION ====== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.25rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  mix-blend-mode:difference;
+  color:#fff;
+}
+.nav-logo{
+  font-family:var(--serif);font-size:1.5rem;
+  font-style:italic;letter-spacing:-.02em;
+}
+.nav-logo span{color:#fff}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-family:var(--mono);font-size:.75rem;
+  text-transform:uppercase;letter-spacing:.12em;
+  position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;background:#fff;
+  transition:width .3s ease;
+}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-family:var(--mono);font-size:.75rem;
+  text-transform:uppercase;letter-spacing:.12em;
+  padding:.6rem 1.2rem;border:1px solid rgba(255,255,255,.4);
+  border-radius:100px;transition:all .3s ease;
+}
+.nav-cta:hover{background:#fff;color:#000;border-color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;width:28px}
+.burger span{height:1px;width:100%;background:#fff;transition:.3s}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .burger{display:flex}
+}
+
+/* ====== HERO ====== */
+.hero{
+  min-height:100vh;padding:7rem 2rem 3rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;
+}
+.hero-meta{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.15em;
+  color:var(--muted);
+  margin-bottom:2rem;
+}
+.hero-meta div{display:flex;flex-direction:column;gap:.25rem}
+.hero-meta strong{color:var(--fg);font-weight:500;letter-spacing:.1em}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(4rem,16vw,14rem);
+  line-height:.9;letter-spacing:-.03em;
+  font-weight:400;
+  margin-top:2rem;
+}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-row{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-top:3rem;gap:2rem;
+  flex-wrap:wrap;
+}
+.hero-sub{
+  font-size:clamp(1rem,1.4vw,1.15rem);
+  max-width:420px;color:var(--muted);
+  line-height:1.5;
+}
+.hero-sub strong{color:var(--fg);font-weight:500}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--mono);font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.1em;
+  padding:1rem 1.75rem;
+  border-radius:100px;
+  transition:all .3s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--fg);color:var(--bg)}
+.btn-primary:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--fg)}
+.btn-ghost:hover{background:var(--fg);color:var(--bg);transform:translateY(-2px)}
+.btn-dark{background:var(--fg-light);color:var(--fg-dark)}
+.btn-light{background:var(--fg-light);color:var(--fg-dark);border:1px solid var(--fg-light)}
+.btn-light:hover,.btn-light:focus,.btn-light:active{background:var(--fg-light);color:var(--fg-dark);transform:none;box-shadow:none}
+.hero-scroller{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.65rem;
+  text-transform:uppercase;letter-spacing:.2em;
+  color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+}
+.hero-scroller::after{
+  content:'';width:1px;height:40px;background:var(--muted);
+  animation:scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine{
+  0%,100%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+}
+
+/* ====== MARQUEE ====== */
+.marquee{
+  background:var(--fg);color:var(--bg);
+  padding:1.5rem 0;overflow:hidden;
+  border-top:1px solid var(--border-dark);
+  border-bottom:1px solid var(--border-dark);
+  white-space:nowrap;
+}
+.marquee-track{
+  display:inline-flex;gap:3rem;
+  animation:scroll 30s linear infinite;
+  font-family:var(--serif);font-size:clamp(2rem,5vw,3.5rem);
+}
+.marquee-track span{display:inline-flex;align-items:center;gap:3rem;font-style:italic}
+.marquee-track span::before{
+  content:'✦';font-style:normal;font-size:.6em;
+  color:var(--accent);
+}
+@keyframes scroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* ====== SECTIONS COMMON ====== */
+section{padding:6rem 2rem}
+.section-label{
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.2em;
+  color:var(--muted);
+  margin-bottom:3rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.section-label.dark{color:var(--muted-dark)}
+.section-label::before{
+  content:'';width:40px;height:1px;background:currentColor;
+}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(2.5rem,6vw,5rem);
+  line-height:1;letter-spacing:-.02em;
+  font-weight:400;
+  margin-bottom:4rem;
+}
+.section-title em{font-style:italic;color:var(--accent)}
+.section-title.dark em{color:var(--accent-light)}
+
+/* ====== ABOUT ====== */
+.about{
+  display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;
+  align-items:start;
+}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:2rem}}
+.about-image{
+  aspect-ratio:3/4;
+  background:linear-gradient(135deg,#1c1917 0%,#292524 50%,#44403c 100%);
+  border-radius:2px;position:relative;overflow:hidden;
+}
+.about-image::before{
+  content:'F.';
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(6rem,20vw,12rem);
+  color:var(--accent);
+  letter-spacing:-.05em;
+}
+.about-image::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%, rgba(224,60,36,.15), transparent 60%);
+}
+.about-content p{
+  font-size:clamp(1.1rem,1.6vw,1.4rem);
+  line-height:1.5;color:var(--muted);
+  margin-bottom:1.5rem;
+}
+.about-content p strong{color:var(--fg);font-weight:500}
+/* ====== SERVICES ====== */
+.services-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+@media(max-width:768px){.services-grid{grid-template-columns:1fr}}
+.service-card{
+  background:var(--bg);padding:3rem 2.5rem;
+  transition:background .4s ease, color .4s ease;
+  cursor:default;position:relative;
+  overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:var(--fg);
+  transform:translateY(100%);
+  transition:transform .5s cubic-bezier(.76,0,.24,1);
+  z-index:0;
+}
+.service-card:hover::before{transform:translateY(0)}
+.service-card > *{position:relative;z-index:1}
+.service-card:hover{color:var(--fg-light)}
+.service-card:hover .service-num{color:var(--accent-light)}
+.service-card:hover .service-desc{color:var(--muted-dark)}
+.service-num{
+  font-family:var(--mono);font-size:.75rem;
+  color:var(--muted);margin-bottom:2rem;
+  transition:color .4s;
+}
+.service-title{
+  font-family:var(--serif);font-size:2.25rem;
+  line-height:1.1;margin-bottom:1.25rem;
+  font-weight:400;
+}
+.service-desc{
+  font-size:.95rem;line-height:1.6;
+  color:var(--muted);transition:color .4s;
+  max-width:380px;
+}
+.service-tags{
+  display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem;
+}
+.service-tag{
+  font-family:var(--mono);font-size:.65rem;
+  text-transform:uppercase;letter-spacing:.1em;
+  padding:.35rem .75rem;
+  border:1px solid var(--border);border-radius:100px;
+  transition:border-color .4s, color .4s;
+}
+.service-card:hover .service-tag{border-color:rgba(255,255,255,.2);color:var(--muted-dark)}
+
+/* ====== PROCESS ====== */
+.process{position:relative;isolation:isolate;--mx:0px;--my:0px;--mxn:0px;--myn:0px}
+.process::before,.process::after{
+  content:'';position:absolute;z-index:-1;border-radius:50%;
+  filter:blur(90px);pointer-events:none;opacity:.5;
+  transition:translate 1.2s cubic-bezier(.22,1,.36,1);
+  will-change:translate,transform;
+}
+.process::before{
+  width:min(38vw,420px);height:min(38vw,420px);
+  left:-10vw;top:12%;
+  background:radial-gradient(circle,rgba(224,60,36,.22),transparent 68%);
+  translate:var(--mx) var(--my);
+  animation:orbFloatA 24s ease-in-out infinite alternate;
+}
+.process::after{
+  width:min(32vw,360px);height:min(32vw,360px);
+  right:-8vw;bottom:6%;
+  background:radial-gradient(circle,rgba(109,92,255,.16),transparent 68%);
+  translate:var(--mxn) var(--myn);
+  animation:orbFloatB 28s ease-in-out infinite alternate;
+}
+@keyframes orbFloatA{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(4vw,3vh,0) scale(1.12)}
+}
+@keyframes orbFloatB{
+  from{transform:translate3d(0,0,0) scale(1.1)}
+  to{transform:translate3d(-4vw,-5vh,0) scale(.94)}
+}
+.process .section-title{position:relative}
+.process .section-title::after{
+  content:'';position:absolute;left:0;bottom:-1.2rem;
+  width:150px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  transform-origin:left center;
+  animation:lineBreathe 7s ease-in-out infinite;
+}
+@keyframes lineBreathe{
+  0%,100%{transform:scaleX(.45);opacity:.45}
+  50%{transform:scaleX(1);opacity:1}
+}
+.process-list{list-style:none;position:relative}
+.process-list::before{
+  content:'';position:absolute;left:calc(100px + 1.5rem + 1.25rem);top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,transparent,var(--border) 8%,var(--border) 92%,transparent);
+}
+.process-item{
+  display:grid;grid-template-columns:100px 1fr auto;
+  gap:3rem;align-items:center;
+  padding:2.5rem 0 2.5rem 1.25rem;
+  border-top:1px solid var(--border);
+  position:relative;
+  transition:transform .7s cubic-bezier(.22,1,.36,1);
+}
+.process-item:last-child{border-bottom:1px solid var(--border)}
+.process-item::before{
+  content:'';position:absolute;left:0;top:-1px;
+  width:0;height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  transition:width .9s cubic-bezier(.22,1,.36,1);
+}
+.process-item::after{
+  content:'';position:absolute;left:calc(100px + 1.5rem + 1.25rem - 4px);top:50%;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--border);
+  transform:translateY(-50%);
+  transition:background .6s ease,border-color .6s ease,box-shadow .7s ease,scale .6s cubic-bezier(.22,1,.36,1);
+}
+.process-item:hover{transform:translateX(6px)}
+.process-item:hover::before{width:100%}
+.process-item:hover::after,
+.process-item.visible:hover::after{
+  background:var(--accent);border-color:var(--accent);
+  box-shadow:0 0 0 8px rgba(224,60,36,.1),0 0 24px rgba(224,60,36,.4);
+  scale:1.15;
+}
+.process-item:hover .process-num{color:var(--accent)}
+.process-num{
+  font-family:var(--mono);font-size:.8rem;
+  color:var(--muted);transition:color .5s ease;
+  position:relative;
+}
+.process-info{position:relative}
+.process-info h3{
+  font-family:var(--serif);font-size:2rem;
+  font-weight:400;line-height:1.1;margin-bottom:.5rem;
+  transition:transform .7s cubic-bezier(.22,1,.36,1);
+}
+.process-info p{
+  color:var(--muted);font-size:.95rem;max-width:500px;
+  transition:color .6s ease,transform .7s cubic-bezier(.22,1,.36,1);
+}
+.process-item:hover .process-info h3{transform:translateX(6px)}
+.process-item:hover .process-info p{color:var(--fg);transform:translateX(6px)}
+.process-arrow{
+  font-family:var(--mono);font-size:1.5rem;
+  color:var(--border);transition:color .5s ease,transform .7s cubic-bezier(.22,1,.36,1);
+}
+.process-item:hover .process-arrow{color:var(--accent);transform:translateX(6px)}
+/* reveal without delaying hover transitions */
+.process-item.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:0s}
+.process-item.visible::after{
+  border-color:var(--accent);
+  box-shadow:0 0 0 6px rgba(224,60,36,.08);
+}
+@media(max-width:768px){
+  .process-item{grid-template-columns:60px 1fr;gap:1.5rem;padding-left:0}
+  .process-item:hover{transform:translateX(3px)}
+  .process-list::before{left:calc(60px + .75rem)}
+  .process-item::after{left:calc(60px + .75rem - 4px)}
+  .process-arrow{display:none}
+  .process-info h3{font-size:1.5rem}
+}
+/* ====== CTA ====== */
+.cta-section{
+  background:var(--fg);color:var(--fg-light);
+  padding:8rem 2rem;
+  text-align:center;position:relative;
+  overflow:hidden;
+}
+.cta-label{
+  font-family:var(--mono);font-size:.75rem;
+  text-transform:uppercase;letter-spacing:.2em;
+  color:var(--accent-light);margin-bottom:2rem;
+}
+.cta-title{
+  font-family:var(--serif);
+  font-size:clamp(3rem,10vw,8rem);
+  line-height:.95;letter-spacing:-.02em;
+  font-weight:400;
+  margin-bottom:3rem;
+}
+.cta-title em{font-style:italic;color:var(--accent-light)}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cta-bg-text{letter-spacing:-.04em;
+  position:absolute;
+  bottom:-2rem;left:50%;transform:translateX(-50%);
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(10rem,30vw,25rem);
+  color:rgba(255,255,255,.03);
+  white-space:nowrap;pointer-events:none;
+  line-height:1;
+}
+
+/* ====== FOOTER ====== */
+.footer{
+  background:var(--bg-dark);color:var(--fg-light);
+  padding:4rem 2rem 2rem;
+}
+.footer-top{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;gap:3rem;
+  flex-wrap:wrap;margin-bottom:4rem;
+}
+.footer-brand{
+  font-family:var(--serif);font-style:italic;
+  font-size:2.5rem;line-height:1;
+}
+.footer-brand span{color:var(--accent)}
+.footer-cols{display:flex;gap:4rem;flex-wrap:wrap}
+.footer-col h4{
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.15em;
+  color:var(--muted-dark);margin-bottom:1rem;
+  font-weight:500;
+}
+.footer-col a{
+  display:block;margin-bottom:.5rem;
+  font-size:.9rem;color:var(--fg-light);
+  transition:color .3s;
+}
+.footer-col a:hover{color:var(--accent-light)}
+.footer-col span{
+  display:block;margin-bottom:.5rem;
+  font-size:.9rem;color:var(--fg-light);
+}
+.footer-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;
+  padding-top:2rem;
+  border-top:1px solid var(--border-dark);
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:var(--muted);flex-wrap:wrap;
+}
+.footer-bottom a:hover{color:var(--accent-light)}
+
+/* ====== MOBILE MENU ====== */
+.mobile-menu{
+  position:fixed;inset:0;z-index:99;
+  background:var(--bg-dark);color:var(--fg-light);
+  display:flex;flex-direction:column;
+  padding:6rem 2rem 2rem;
+  transform:translateY(-100%);
+  transition:transform .6s cubic-bezier(.76,0,.24,1);
+}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu ul{list-style:none;flex:1;display:flex;flex-direction:column;gap:1.5rem}
+.mobile-menu a{
+  font-family:var(--serif);font-size:3rem;
+  font-style:italic;line-height:1;
+  transition:color .3s;
+}
+.mobile-menu a:hover{color:var(--accent)}
+.mobile-menu-footer{
+  display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:var(--muted-dark);
+}
+
+/* ====== ANIMATIONS ====== */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ====== RESPONSIVE ====== */
+@media(max-width:860px){
+  .about-image{aspect-ratio:4/3;max-height:420px}
+  .footer-top{margin-bottom:2.5rem}
+}
+@media(hover:none),(pointer:coarse),(-webkit-max-device-pixel-ratio:2.5){
+  .process::before,.process::after{display:none}
+  .process{--mx:0px;--my:0px;--mxn:0px;--myn:0px}
+}
+@media(max-width:640px){
+  section{padding:4rem 1.25rem}
+  .hero{padding:6rem 1.25rem 2.5rem;min-height:100svh}
+  .nav{padding:1rem 1.25rem}
+  .hero-meta{
+    display:grid;grid-template-columns:1fr 1fr;gap:.9rem .75rem;
+    font-size:.62rem;letter-spacing:.08em;
+  }
+  .hero-meta>div:first-child{grid-column:1/-1}
+  .hero-meta strong{font-size:.72rem}
+  .hero-title{font-size:clamp(3.4rem,15vw,6rem);line-height:.94}
+  .hero-row{margin-top:2.5rem;gap:1.5rem}
+  .hero-ctas{width:100%;flex-direction:column}
+  .btn{width:100%;justify-content:center;padding:1rem 1.25rem}
+  .hero-scroller{display:none}
+  .marquee{padding:1rem 0}
+  .marquee-track{font-size:1.8rem;gap:1.5rem}
+  .about-image{max-height:340px}
+  .about-content p{font-size:1.05rem}
+  .section-title{font-size:clamp(2.2rem,10vw,3.2rem);margin-bottom:2.5rem}
+  .service-card{padding:2rem 1.5rem}
+  .service-title{font-size:1.75rem}
+  .process-item{padding:1.75rem 0}
+  .process-info h3{font-size:1.6rem}
+  .process-info p{font-size:.9rem}
+  .process::before,.process::after{filter:blur(60px);opacity:.35}
+  .cta-section{padding:5rem 1.25rem}
+  .cta-title{font-size:clamp(2.6rem,11vw,4rem)}
+  .cta-bg-text{font-size:32vw;bottom:-.4rem}
+  .footer{padding:3rem 1.25rem 1.5rem}
+  .footer-cols{flex-direction:column;gap:1.75rem}
+  .footer-brand{font-size:2rem}
+  .mobile-menu{padding:5.5rem 1.25rem 2rem}
+  .mobile-menu a{font-size:clamp(2.2rem,10vw,3rem)}
+  .footer-bottom{font-size:.62rem}
+}
+@media(max-width:380px){
+  .hero-meta{grid-template-columns:1fr}
+  .hero-meta>div{grid-column:1/-1!important}
+  .hero-title{font-size:clamp(3rem,14vw,4rem)}
+  .section-label{font-size:.62rem;margin-bottom:2rem}
+  .process-num{font-size:.7rem;white-space:nowrap}
+  .cta-title{font-size:2.4rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-counter" id="counter">0</div>
+  <div class="preloader-text">Загружаю портфолио…</div>
+  <div class="preloader-bar" id="preloaderBar"></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <a href="#top" class="nav-logo">Fluid<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#process">Процесс</a></li>
+  </ul>
+  <a href="https://t.me/fluid_code_men" class="nav-cta" target="_blank" rel="noopener" data-hover>Написать в Telegram</a>
+  <button class="burger" id="burger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#about" class="mobile-link">Обо мне</a></li>
+    <li><a href="#services" class="mobile-link">Услуги</a></li>
+    <li><a href="#process" class="mobile-link">Процесс</a></li>
+    <li><a href="#contact" class="mobile-link">Контакты</a></li>
+  </ul>
+  <div class="mobile-menu-footer">
+    <span>FLUID CODE STUDIO / 2026</span>
+    <span>TG: @fluid_code_men</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-meta">
+    <div>
+      <strong>FLUID CODE STUDIO</strong>
+      <span>Веб-разработчик · Дизайнер</span>
+    </div>
+    <div>
+      <strong id="spbTime">--:--:--</strong>
+      <span>СПБ · UTC+3</span>
+    </div>
+    <div>
+      <strong>2026</strong>
+      <span>ОТКРЫТ К ПРОЕКТАМ</span>
+    </div>
+  </div>
+
+  <h1 class="hero-title">
+    Делаю<br>
+    <em>цифровой</em><br>
+    продукт.
+  </h1>
+
+  <div class="hero-row">
+    <p class="hero-sub">
+      <strong>Привет, я Артём.</strong> Разрабатываю сайты, интерфейсы и Telegram-ботов — с вниманием к деталям, скорости и смыслу. Превращаю идеи в работающие цифровые инструменты для бизнеса.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://t.me/fluid_code_men" class="btn btn-primary" target="_blank" rel="noopener" data-hover>Написать в Telegram →</a>
+      <a href="#contact" class="btn btn-ghost" data-hover>Обсудить проект</a>
+    </div>
+  </div>
+
+  <div class="hero-scroller">SCROLL</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>ЛЕНДИНГИ</span>
+    <span>КОРПОРАТИВНЫЕ САЙТЫ</span>
+    <span>TELEGRAM-БОТЫ</span>
+    <span>UI/UX ДИЗАЙН</span>
+    <span>АНИМАЦИИ</span>
+    <span>АДАПТИВНАЯ ВЁРСТКА</span>
+    <span>ЛЕНДИНГИ</span>
+    <span>КОРПОРАТИВНЫЕ САЙТЫ</span>
+    <span>TELEGRAM-БОТЫ</span>
+    <span>UI/UX ДИЗАЙН</span>
+    <span>АНИМАЦИИ</span>
+    <span>АДАПТИВНАЯ ВЁРСТКА</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">/ 01 — Обо мне</div>
+  <div class="about">
+    <div class="about-image reveal reveal-delay-1"></div>
+    <div class="about-content">
+      <h2 class="section-title reveal reveal-delay-1" style="margin-bottom:2rem">
+        Разработчик,<br>который <em>видит</em> картину целиком.
+      </h2>
+      <p class="reveal reveal-delay-2">
+        Я не просто пишу код — я проектирую <strong>цифровой опыт</strong>: от первого экрана до отправки заявки. Работаю на стыке дизайна и разработки, поэтому вам не нужно объяснять концепцию двум разным специалистам.
+      </p>
+      <p class="reveal reveal-delay-2">
+        Использую современный стек, уделяю внимание производительности, типографике и анимациям. Верю, что хороший сайт — это тот, который <strong>решает задачу</strong>, а не просто красиво выглядит.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">/ 02 — Что я делаю</div>
+  <h2 class="section-title reveal">
+    Услуги, которые <em>работают</em> на результат.
+  </h2>
+  <div class="services-grid">
+    <div class="service-card reveal" data-hover>
+      <div class="service-num">01 / 04</div>
+      <h3 class="service-title">Лендинги и сайты</h3>
+      <p class="service-desc">Высококонверсионные посадочные страницы, корпоративные сайты и многостраничники. Современный дизайн, быстрая загрузка, адаптив под любые устройства.</p>
+      <div class="service-tags">
+        <span class="service-tag">HTML/CSS/JS</span>
+        <span class="service-tag">React / Next.js</span>
+        <span class="service-tag">WordPress</span>
+        <span class="service-tag">Анимации</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1" data-hover>
+      <div class="service-num">02 / 04</div>
+      <h3 class="service-title">UI/UX дизайн</h3>
+      <p class="service-desc">Проектирование интерфейсов с упором на пользовательский опыт. От пользовательских сценариев до готового дизайн-макета в Figma.</p>
+      <div class="service-tags">
+        <span class="service-tag">Figma</span>
+        <span class="service-tag">UX-исследования</span>
+        <span class="service-tag">Wireframes</span>
+        <span class="service-tag">Design Systems</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2" data-hover>
+      <div class="service-num">03 / 04</div>
+      <h3 class="service-title">Telegram-боты</h3>
+      <p class="service-desc">Автоматизация процессов, боты для записи, приёма заявок, рассылок и поддержки клиентов. Интеграция с CRM и платёжными системами.</p>
+      <div class="service-tags">
+        <span class="service-tag">Python</span>
+        <span class="service-tag">Aiogram</span>
+        <span class="service-tag">Оплаты</span>
+        <span class="service-tag">CRM-интеграции</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-3" data-hover>
+      <div class="service-num">04 / 04</div>
+      <h3 class="service-title">Редизайн и поддержка</h3>
+      <p class="service-desc">Обновляю устаревшие сайты: улучшаю визуал, скорость, адаптив и конверсию. Беру проекты на постоянную техническую поддержку.</p>
+      <div class="service-tags">
+        <span class="service-tag">SEO-оптимизация</span>
+        <span class="service-tag">Page Speed</span>
+        <span class="service-tag">Аудит</span>
+        <span class="service-tag">Поддержка</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="section-label reveal">/ 03 — Как я работаю</div>
+  <h2 class="section-title reveal">
+    От идеи до запуска — <em>без сюрпризов</em>.
+  </h2>
+  <ul class="process-list">
+    <li class="process-item reveal" data-hover>
+      <span class="process-num">01 / 05</span>
+      <div class="process-info">
+        <h3>Брифинг и исследование</h3>
+        <p>Обсуждаем задачу, изучаю ваш бизнес, аудиторию и конкурентов. Фиксируем цели и объём работ.</p>
+      </div>
+      <span class="process-arrow">→</span>
+    </li>
+    <li class="process-item reveal reveal-delay-1" data-hover>
+      <span class="process-num">02 / 05</span>
+      <div class="process-info">
+        <h3>Концепция и структура</h3>
+        <p>Создаю прототип, продумываю навигацию и пользовательские сценарии. Утверждаем направление дизайна.</p>
+      </div>
+      <span class="process-arrow">→</span>
+    </li>
+    <li class="process-item reveal reveal-delay-2" data-hover>
+      <span class="process-num">03 / 05</span>
+      <div class="process-info">
+        <h3>Дизайн</h3>
+        <p>Разрабатываю визуальный стиль: типографика, цвет, сетка, компоненты. Отдаю макеты в Figma.</p>
+      </div>
+      <span class="process-arrow">→</span>
+    </li>
+    <li class="process-item reveal reveal-delay-3" data-hover>
+      <span class="process-num">04 / 05</span>
+      <div class="process-info">
+        <h3>Разработка и тестирование</h3>
+        <p>Пишу чистый, оптимизированный код. Проверяю на всех устройствах и браузерах, настраиваю аналитику.</p>
+      </div>
+      <span class="process-arrow">→</span>
+    </li>
+    <li class="process-item reveal reveal-delay-3" data-hover>
+      <span class="process-num">05 / 05</span>
+      <div class="process-info">
+        <h3>Запуск и поддержка</h3>
+        <p>Публикую проект, передаю доступы, обучаю управлению. Остаюсь на связи для доработок и поддержки.</p>
+      </div>
+      <span class="process-arrow">→</span>
+    </li>
+  </ul>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-label reveal">/ 04 — Давайте обсудим</div>
+  <h2 class="cta-title reveal">
+    У вас есть <em>идея</em>?<br>
+    У меня — <em>решение</em>.
+  </h2>
+  <div class="cta-actions reveal">
+    <a href="https://t.me/fluid_code_men" class="btn btn-light" target="_blank" rel="noopener">
+      @fluid_code_men →
+    </a>
+  </div>
+  <div class="cta-bg-text">FLUID</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">Fluid<span>.</span></div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <a href="#about">Обо мне</a>
+        <a href="#services">Услуги</a>
+        <a href="#process">Процесс</a>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <a href="https://t.me/fluid_code_men" target="_blank" rel="noopener">Telegram: @fluid_code_men</a>
+        <span>СПБ, Россия</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FLUID CODE STUDIO. ALL RIGHTS RESERVED.</span>
+  
+  </div>
+</footer>
+
+<script>
+// ===== PRELOADER =====
+const preloader = document.getElementById('preloader');
+const counter = document.getElementById('counter');
+const bar = document.getElementById('preloaderBar');
+let count = 0;
+const interval = setInterval(() => {
+  count++;
+  counter.textContent = count;
+  bar.style.width = count + '%';
+  if (count >= 100) {
+    clearInterval(interval);
+    setTimeout(() => {
+      preloader.classList.add('hidden');
+      document.body.style.overflow = '';
+    }, 300);
+  }
+}, 15);
+document.body.style.overflow = 'hidden';
+
+// ===== LIVE CLOCK: СПБ =====
+const spbFormatter = new Intl.DateTimeFormat('ru-RU', {
+  timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+});
+const spbTimeEl = document.getElementById('spbTime');
+function updateClock() {
+  spbTimeEl.textContent = spbFormatter.format(new Date());
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ===== BURGER MENU =====
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// ===== SCROLL REVEAL =====
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    if (el.classList.contains('process-item')) {
+      const i = [...el.parentElement.children].indexOf(el);
+      setTimeout(() => el.classList.add('visible'), i * 80);
+    } else {
+      el.classList.add('visible');
+    }
+    observer.unobserve(el);
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// soft parallax on process orbs (throttled, GPU-friendly)
+const canAnimate = matchMedia('(prefers-reduced-motion: reduce)').matches === false
+  && matchMedia('(hover: hover) and (pointer: fine)').matches === true;
+if (canAnimate) {
+  const process = document.querySelector('.process');
+  let orbFrame = null;
+  process.addEventListener('pointermove', e => {
+    if (orbFrame) return;
+    const clientX = e.clientX, clientY = e.clientY;
+    orbFrame = requestAnimationFrame(() => {
+      const r = process.getBoundingClientRect();
+      const x = (clientX - r.left) / r.width - .5;
+      const y = (clientY - r.top) / r.height - .5;
+      process.style.setProperty('--mx', (x * 22).toFixed(1) + 'px');
+      process.style.setProperty('--my', (y * 16).toFixed(1) + 'px');
+      process.style.setProperty('--mxn', (-x * 22).toFixed(1) + 'px');
+      process.style.setProperty('--myn', (-y * 16).toFixed(1) + 'px');
+      orbFrame = null;
+    });
+  });
+  process.addEventListener('pointerleave', () => {
+    ['--mx','--my','--mxn','--myn'].forEach(v => process.style.setProperty(v, '0px'));
+  });
+}
+
+// ===== PARALLAX ON HERO TITLE (desktop only, rAF-throttled) =====
+const heroTitle = document.querySelector('.hero-title');
+if (canAnimate) {
+  let heroFrame = null;
+  window.addEventListener('scroll', () => {
+    if (heroFrame) return;
+    heroFrame = requestAnimationFrame(() => {
+      const scrolled = window.scrollY;
+      if (scrolled < window.innerHeight) {
+        heroTitle.style.transform = `translateY(${scrolled * 0.3}px)`;
+        heroTitle.style.opacity = 1 - scrolled / (window.innerHeight * 0.8);
+      }
+      heroFrame = null;
+    });
+  }, { passive: true });
+}
+
+// ===== SMOOTH SCROLL FOR NAV LINKS =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
